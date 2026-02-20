@@ -24,7 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.viikkotehtava1.model.Task
+import com.example.viikkotehtava1.data.model.Task
 import com.example.viikkotehtava1.viewmodel.TaskViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,12 +35,9 @@ fun CalendarScreen(
     onNavigateHome: () -> Unit,
     onNavigateSettings: () -> Unit
 ){
-    val tasks by viewModel.tasks.collectAsState()
+    val tasks by viewModel.allTasks.collectAsState()
     val selectedTask by viewModel.selectedTask.collectAsState()
 
-
-
-    viewModel.sortByDueDate()
 
     TopAppBar(
         title = { Text("Calendar") },

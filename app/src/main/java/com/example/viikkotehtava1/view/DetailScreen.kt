@@ -10,7 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.example.viikkotehtava1.model.Task
+import com.example.viikkotehtava1.data.model.Task
 
 @Composable
 fun DetailScreen(task: Task?, onClose: () -> Unit, onUpdate: (Task?) -> Unit){

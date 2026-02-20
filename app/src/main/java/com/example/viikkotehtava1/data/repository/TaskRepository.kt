@@ -9,8 +9,6 @@ import kotlinx.coroutines.flow.Flow
 class TaskRepository(private val taskDao: TaskDao) {
 
     val allTasks: Flow<List<Task>> = taskDao.getAllTasks()
-    val pendingTaskCount: Flow<Int> = taskDao.getPendingTaskCount()
-
 
     suspend fun insert(task: Task): Long {
         return taskDao.insert(task)
@@ -22,21 +20,5 @@ class TaskRepository(private val taskDao: TaskDao) {
 
     suspend fun delete(task: Task) {
         taskDao.delete(task)
-    }
-    
-    suspend fun toggleTaskStatus(taskId: Int, completed: Boolean) {
-        taskDao.updateTaskStatus(taskId, completed)
-    }
-
-    fun getTasksByStatus(completed: Boolean): Flow<List<Task>> {
-        return taskDao.getTasksByStatus(completed)
-    }
-
-    fun searchTasks(query: String): Flow<List<Task>> {
-        return taskDao.searchTasks(query)
-    }
-
-    suspend fun deleteCompletedTasks() {
-        taskDao.deleteCompletedTasks()
     }
 }

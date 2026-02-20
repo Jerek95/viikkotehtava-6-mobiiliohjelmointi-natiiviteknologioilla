@@ -17,7 +17,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,7 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.viikkotehtava1.model.Task
+import com.example.viikkotehtava1.data.model.Task
 import com.example.viikkotehtava1.viewmodel.TaskViewModel
 import androidx.compose.runtime.collectAsState
 
@@ -42,7 +41,7 @@ fun HomeScreen(
     onNavigateCalendar: () -> Unit,
     onNavigateSettings: () -> Unit
 ){
-    val tasks by viewModel.tasks.collectAsState()
+    val tasks by viewModel.allTasks.collectAsState()
     val selectedTask by viewModel.selectedTask.collectAsState()
     var text by remember { mutableStateOf("") }
     val showAddScreen by viewModel.showAddScreen.collectAsState()
@@ -74,6 +73,7 @@ fun HomeScreen(
                 ) {
                     Checkbox(checked = task.done, onCheckedChange = {viewModel.toggleDone(task)})
                     Text(task.title)
+                    Text(task.dueDate)
                     Button(
                         onClick = {viewModel.removeTask(task)}
                     )
@@ -95,15 +95,6 @@ fun HomeScreen(
                 )
                     { Text("Add Task")}
 
-                Button(onClick = { viewModel.filterByDone(false) }) {
-                    Text("Filter By Done")
-                }
-                Button(onClick = { viewModel.sortByDueDate() }) {
-                    Text("Sort By Due Date")
-                }
-                Button(onClick = { viewModel.reset() }) {
-                    Text("Reset")
-                }
             }
         }
     }
@@ -113,6 +104,6 @@ fun HomeScreen(
     }
 
     if(showAddScreen){
-        AddScreen(task = Task(id = tasks.size + 1, title = "", description = "", priority = 1, dueDate = "", done = false), onClose = { viewModel.showAddScreen.value = false }, onAdd = {viewModel.addTask(it)})
+        AddScreen(task = Task(title = "", description = "", priority = 1, dueDate = "", done = false), onClose = { viewModel.showAddScreen.value = false }, onAdd = {viewModel.addTask(it)})
     }
 }
